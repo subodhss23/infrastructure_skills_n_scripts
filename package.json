@@ -1,0 +1,30 @@
+{
+  "name": "infrastructure_skills_n_scripts",
+  "version": "1.0.0",
+  "description": "Read-only infrastructure diagnostics, automation helpers, and agent skills for Linux, Kubernetes, security, and operations.",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "infrastructure_skills_n_scripts": "bin/infrastructure-skills.js"
+  },
+  "files": [
+    "bin",
+    "skills",
+    "scripts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "infrastructure",
+    "sysadmin"
+  ],
+  "scripts": {
+    "test": "python3 -m unittest discover -s tests"
+  }
+}
