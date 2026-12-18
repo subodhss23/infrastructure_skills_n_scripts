@@ -90,6 +90,8 @@ scaffolding.
 
 Use lowercase kebab-case for directories and artifact names. Keep one
 authoritative copy of an instruction and link to it from other places.
+Give every category folder under `scripts/` and `skills/` a small `README.md`
+catalogue listing its files and one-line descriptions.
 
 ## Working method
 

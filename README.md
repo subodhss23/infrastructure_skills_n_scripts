@@ -351,6 +351,10 @@ the matching diagnostics are scripts.
 | [automation](scripts/automation/) | 4 | — |
 | [incident-response](skills/incident-response/) | — | 5 |
 
+Each category has a small README catalogue with its files and one-line
+descriptions. Start from [scripts/README.md](scripts/README.md) or
+[skills/README.md](skills/README.md).
+
 ## License
 
 MIT. Use it, fork it, ship it. See [LICENSE](LICENSE).

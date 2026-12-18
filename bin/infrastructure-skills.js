@@ -155,6 +155,7 @@ function loadSkills() {
   const seen = new Set();
   const skills = [];
   for (const file of walkMarkdown(SKILLS_ROOT)) {
+    if (path.basename(file) === 'README.md') continue;
     const text = fs.readFileSync(file, 'utf8');
     const frontmatter = parseFrontmatter(text);
     if (!frontmatter.name || !frontmatter.description) {

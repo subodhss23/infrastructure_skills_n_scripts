@@ -26,10 +26,15 @@ def read_frontmatter(text: str) -> dict[str, str]:
 
 class SkillFilesTests(unittest.TestCase):
     def test_skill_frontmatter_and_names(self) -> None:
-        skill_files = sorted(SKILLS.glob("*/*.md"))
+        skill_files = sorted(path for path in SKILLS.glob("*/*.md") if path.name != "README.md")
         self.assertEqual(len(skill_files), 37)
         self.assertTrue(all(path.parent.parent == SKILLS for path in skill_files))
-        self.assertFalse(any(SKILLS.glob("*.md")))
+        self.assertTrue((SKILLS / "README.md").is_file())
+        for directory in (path for path in SKILLS.iterdir() if path.is_dir()):
+            self.assertTrue((directory / "README.md").is_file(), directory)
+        for directory in (path for path in SCRIPTS.iterdir() if path.is_dir()):
+            self.assertTrue((directory / "README.md").is_file(), directory)
+        self.assertTrue((SCRIPTS / "README.md").is_file())
         for path in skill_files:
             with self.subTest(skill=path.stem):
                 text = path.read_text(encoding="utf-8")
@@ -43,7 +48,9 @@ class SkillFilesTests(unittest.TestCase):
                 self.assertIn("## Failure handling", text)
 
     def test_skill_script_references_exist(self) -> None:
-        for skill in SKILLS.rglob("*.md"):
+        for skill in SKILLS.glob("*/*.md"):
+            if skill.name == "README.md":
+                continue
             text = skill.read_text(encoding="utf-8")
             for path in re.findall(r"scripts/[A-Za-z0-9_./-]+\.py", text):
                 with self.subTest(skill=skill.stem, path=path):
