@@ -27,7 +27,7 @@ def read_frontmatter(text: str) -> dict[str, str]:
 class SkillFilesTests(unittest.TestCase):
     def test_skill_frontmatter_and_names(self) -> None:
         skill_files = sorted(path for path in SKILLS.glob("*/*.md") if path.name != "README.md")
-        self.assertEqual(len(skill_files), 37)
+        self.assertEqual(len(skill_files), 48)
         self.assertTrue(all(path.parent.parent == SKILLS for path in skill_files))
         self.assertTrue((SKILLS / "README.md").is_file())
         for directory in (path for path in SKILLS.iterdir() if path.is_dir()):

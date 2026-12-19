@@ -15,7 +15,7 @@
   <a href="#ten-more-change-and-evidence-gates"><b>Gates</b></a> &nbsp;·&nbsp;
   <a href="#nine-more-upgrade-and-risk-checks"><b>Risk</b></a> &nbsp;·&nbsp;
   <a href="#five-more-everyday-diagnostics"><b>More</b></a> &nbsp;·&nbsp;
-  <a href="#thirty-seven-operator-skills"><b>Operator skills</b></a> &nbsp;·&nbsp;
+  <a href="#forty-eight-operator-skills"><b>Operator skills</b></a> &nbsp;·&nbsp;
   <a href="#trust-but-verify"><b>Verification</b></a>
 </p>
 
@@ -28,7 +28,7 @@ Production is weird. A port has no owner. A disk reports 100%. A pod sits
 before you touch anything.
 
 This is that first move: 46 read-only Python diagnostics and gates, 5 small
-Bash automation helpers, and 37 operator skills that tell a person — or an AI
+Bash automation helpers, and 48 operator skills that tell a person — or an AI
 agent — what to verify before changing a system.
 
 **No daemon. No third-party Python dependencies. No automatic remediation.**
@@ -38,7 +38,7 @@ agent — what to verify before changing a system.
 The repo ships a zero-dependency npm installer. It turns the categorized
 skill source files into standard Agent Skills packages during installation.
 
-Install all 37 skills globally for Claude Code and Codex:
+Install all 48 skills globally for Claude Code and Codex:
 
 ```bash
 npx infrastructure_skills_n_scripts -g
@@ -224,7 +224,7 @@ signal test corresponds to assessment candidate #48.
 | [`file-state-snapshot.sh`](scripts/automation/file-state-snapshot.sh) | Snapshot file hashes, modes, and ownership, then detect content, metadata, or missing-file drift. |
 | [`signal-handling-test.sh`](scripts/containers/signal-handling-test.sh) | Start a container, send SIGTERM, assert its exit code, and clean up. |
 
-## Thirty-seven operator skills
+## Forty-eight operator skills
 
 Facts still need judgment. Each skill is a categorized Markdown file with:
 
@@ -272,6 +272,17 @@ leave alone, and when to ask for approval.
 | 35 | [`safe-reboot.md`](skills/operations/safe-reboot.md) | A planned host reboot needs blockers cleared and boot health proven. |
 | 36 | [`runbook-from-incident.md`](skills/incident-response/runbook-from-incident.md) | A resolved incident should become a tested, owned runbook. |
 | 37 | [`config-precedence-finder.md`](skills/diagnostics/config-precedence-finder.md) | The effective setting does not match the file you edited. |
+| 38 | [`terraform-change-review.md`](skills/iac/terraform-change-review.md) | A Terraform/OpenTofu plan needs replacement, IAM, network, and rollback review. |
+| 39 | [`terraform-state-recovery.md`](skills/iac/terraform-state-recovery.md) | A state lock, missing object, or address mismatch needs controlled diagnosis. |
+| 40 | [`ansible-change-safety.md`](skills/iac/ansible-change-safety.md) | An Ansible role or playbook is about to change production hosts. |
+| 41 | [`ansible-failure-triage.md`](skills/iac/ansible-failure-triage.md) | An Ansible task failed, a host is unreachable, or a rerun is not idempotent. |
+| 42 | [`backup-repository-health.md`](skills/backup/backup-repository-health.md) | A backup repository needs integrity, key, retention, and offsite review. |
+| 43 | [`network-path-triage.md`](skills/network/network-path-triage.md) | A connection, loss, latency, or asymmetric-path issue needs hop-by-hop evidence. |
+| 44 | [`tls-certificate-triage.md`](skills/network/tls-certificate-triage.md) | A TLS handshake fails or a certificate is expired, mismatched, untrusted, or incomplete. |
+| 45 | [`k8s-node-notready-triage.md`](skills/containers/k8s-node-notready-triage.md) | A Kubernetes node reports `Ready False` or `Unknown`. |
+| 46 | [`pod-crashloop-triage.md`](skills/containers/pod-crashloop-triage.md) | A pod is in `CrashLoopBackOff` or a container repeatedly restarts. |
+| 47 | [`clock-skew-triage.md`](skills/diagnostics/clock-skew-triage.md) | Host clocks disagree or NTP reports an unsynchronized or large-offset clock. |
+| 48 | [`oncall-shift-handoff.md`](skills/governance/oncall-shift-handoff.md) | An on-call shift is starting, ending, or moving to another person. |
 
 The script owns the mechanics. The skill owns the decision.
 
@@ -323,7 +334,7 @@ removed on exit unless `--keep` is passed.
 | Path | What it is |
 | --- | --- |
 | [`scripts/`](scripts/) | Fifty-one scripts: 46 Python diagnostics/gates and 5 Bash helpers |
-| [`skills/`](skills/) | Thirty-seven categorized operator skills |
+| [`skills/`](skills/) | Forty-eight categorized operator skills |
 | [`bin/infrastructure-skills.js`](bin/infrastructure-skills.js) | Zero-dependency npm installer for Claude Code, Codex, and `.agents/skills` |
 | [`package.json`](package.json) | npm package metadata for `infrastructure_skills_n_scripts` |
 | [`tests/`](tests/) | 288 standard-library unit tests |
@@ -340,13 +351,14 @@ the matching diagnostics are scripts.
 
 | Category | Scripts | Skills |
 | --- | ---: | ---: |
-| [diagnostics](scripts/diagnostics/) | 5 | 6 |
+| [diagnostics](scripts/diagnostics/) | 5 | 7 |
 | [security](scripts/security/) | 12 | 10 |
-| [containers](scripts/containers/) | 7 | 3 |
-| [network](scripts/network/) | 3 | 2 |
+| [containers](scripts/containers/) | 7 | 5 |
+| [network](scripts/network/) | 3 | 4 |
 | [operations](scripts/operations/) | 5 | 5 |
-| [governance](scripts/governance/) | 12 | 2 |
-| [backup](scripts/backup/) | 1 | 1 |
+| [governance](scripts/governance/) | 12 | 3 |
+| [iac](skills/iac/) | — | 4 |
+| [backup](scripts/backup/) | 1 | 2 |
 | [agents](scripts/agents/) | 2 | 3 |
 | [automation](scripts/automation/) | 4 | — |
 | [incident-response](skills/incident-response/) | — | 5 |

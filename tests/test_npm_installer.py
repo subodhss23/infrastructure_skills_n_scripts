@@ -44,7 +44,7 @@ class NpmInstallerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             result = self.run_cli("--list", home=Path(temp))
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertIn("37 skill(s):", result.stdout)
+            self.assertIn("48 skill(s):", result.stdout)
             self.assertIn("[security] sshd-change-safety", result.stdout)
             self.assertNotIn(".claude", os.listdir(temp))
 

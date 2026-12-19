@@ -9,10 +9,10 @@ ideas belong in [script-opportunity-assessment.md](script-opportunity-assessment
 - **Companion:** [Script Opportunity Assessment](script-opportunity-assessment.md)
 - **Status:** decision record plus first public implementation; see Implementation log
 
-Most rows are prompt fragments, not complete Agent Skills. Thirty-seven are finished
+Most rows are prompt fragments, not complete Agent Skills. Forty-eight are finished
 categorized skill files with the required `name` and `description` frontmatter,
 explicit triggers, inputs, verification, and stop conditions: 36 scored
-candidates plus one supplemental user-requested skill. They are listed in the
+candidates plus twelve supplemental user-requested skills. They are listed in the
 Implementation log. The remaining rows are scored as potential skill or
 markdown artifacts.
 
@@ -27,12 +27,12 @@ lists were ignored. The focused security skills are #82–#86.
 
 ## Implementation log
 
-Public implementation: **DONE** through 2026-12-18. Thirty-seven skills were built and
+Public implementation: **DONE** through 2026-12-18. Forty-eight skills were built and
 validated. Run `python3 -m unittest discover -s tests -v` from the repository
 root.
 
-All 36 High-priority skills are implemented, plus one supplemental
-user-requested skill.
+All 36 High-priority skills are implemented, plus twelve supplemental
+user-requested skills.
 
 | # | Idea | Actual skill file | Companion script | Status |
 | ---: | --- | --- | --- | --- |
@@ -73,9 +73,20 @@ user-requested skill.
 | 85 | `COMPROMISED_AGENT_CONTAINMENT.md` | [skills/agents/compromised-agent-containment.md](skills/agents/compromised-agent-containment.md) | [scripts/security/privileged_access_evidence.py](scripts/security/privileged_access_evidence.py) | **Done** |
 | 86 | `SUPPLY_CHAIN_INCIDENT_RESPONSE.md` | [skills/security/supply-chain-incident-response.md](skills/security/supply-chain-incident-response.md) | [scripts/security/package_repo_trust_audit.py](scripts/security/package_repo_trust_audit.py) | **Done** |
 | — | `AGENT_FILE_CHANGE_CONTROL.md` (user-requested) | [skills/agents/agent-file-change-control.md](skills/agents/agent-file-change-control.md) | — | **Done** |
+| — | `TERRAFORM_CHANGE_REVIEW.md` (user-requested) | [skills/iac/terraform-change-review.md](skills/iac/terraform-change-review.md) | [scripts/governance/iac_plan_risk_report.py](scripts/governance/iac_plan_risk_report.py) | **Done** |
+| — | `TERRAFORM_STATE_RECOVERY.md` (user-requested) | [skills/iac/terraform-state-recovery.md](skills/iac/terraform-state-recovery.md) | — | **Done** |
+| — | `ANSIBLE_CHANGE_SAFETY.md` (user-requested) | [skills/iac/ansible-change-safety.md](skills/iac/ansible-change-safety.md) | — | **Done** |
+| — | `ANSIBLE_FAILURE_TRIAGE.md` (user-requested) | [skills/iac/ansible-failure-triage.md](skills/iac/ansible-failure-triage.md) | — | **Done** |
+| — | `BACKUP_REPOSITORY_HEALTH.md` (user-requested) | [skills/backup/backup-repository-health.md](skills/backup/backup-repository-health.md) | [scripts/backup/restore_evidence_coverage.py](scripts/backup/restore_evidence_coverage.py) | **Done** |
+| — | `NETWORK_PATH_TRIAGE.md` (user-requested) | [skills/network/network-path-triage.md](skills/network/network-path-triage.md) | [scripts/network/dns_path_check.py](scripts/network/dns_path_check.py) | **Done** |
+| — | `TLS_CERTIFICATE_TRIAGE.md` (user-requested) | [skills/network/tls-certificate-triage.md](skills/network/tls-certificate-triage.md) | [scripts/network/cert_chain_explainer.py](scripts/network/cert_chain_explainer.py) | **Done** |
+| — | `K8S_NODE_NOTREADY_TRIAGE.md` (user-requested) | [skills/containers/k8s-node-notready-triage.md](skills/containers/k8s-node-notready-triage.md) | — | **Done** |
+| — | `POD_CRASHLOOP_TRIAGE.md` (user-requested) | [skills/containers/pod-crashloop-triage.md](skills/containers/pod-crashloop-triage.md) | — | **Done** |
+| — | `CLOCK_SKEW_TRIAGE.md` (user-requested) | [skills/diagnostics/clock-skew-triage.md](skills/diagnostics/clock-skew-triage.md) | — | **Done** |
+| — | `ONCALL_SHIFT_HANDOFF.md` (user-requested) | [skills/governance/oncall-shift-handoff.md](skills/governance/oncall-shift-handoff.md) | [scripts/governance/oncall_coverage_check.py](scripts/governance/oncall_coverage_check.py) | **Done** |
 
-The `—` row is a supplemental skill requested after the original scoring; it
-does not change the 86-candidate totals.
+The `—` rows are supplemental skills requested after the original scoring; they
+do not change the 86-candidate totals.
 
 Structural skill checks live in
 [tests/test_skill_files.py](tests/test_skill_files.py). The full suite has 288
